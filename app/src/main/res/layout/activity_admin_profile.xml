@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:padding="20dp">
+
+    <ImageView
+        android:id="@+id/btn_back_profile"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="20dp"
+        android:contentDescription="Return to Dashboard"
+        android:src="@drawable/ic_back_circle" /> <LinearLayout
+    android:id="@+id/admin_data_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_centerInParent="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="30dp">
+
+    <EditText
+        android:id="@+id/et_profile_name"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:layout_marginBottom="25dp"
+        android:background="@drawable/edittext_round_shadow"
+        android:gravity="center"
+        android:hint="Name:"
+        android:inputType="textPersonName"
+        android:textColor="@color/black"
+        android:textColorHint="#999999" />
+
+    <EditText
+        android:id="@+id/et_profile_id"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:layout_marginBottom="25dp"
+        android:background="@drawable/edittext_round_shadow"
+        android:gravity="center"
+        android:hint="ID:"
+        android:inputType="text"
+        android:textColor="@color/black"
+        android:textColorHint="#999999" />
+
+    <EditText
+        android:id="@+id/et_profile_email"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:layout_marginBottom="35dp"
+        android:background="@drawable/edittext_round_shadow"
+        android:gravity="center"
+        android:hint="Email:"
+        android:inputType="textEmailAddress"
+        android:textColor="@color/black"
+        android:textColorHint="#999999" />
+
+    <TextView
+        android:id="@+id/tv_change_password"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change Your Password"
+        android:textColor="#4A90E2"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="35dp" />
+
+</LinearLayout>
+
+    <Button
+        android:id="@+id/btn_logout"
+        android:layout_width="160dp"
+        android:layout_height="55dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="40dp"
+        android:backgroundTint="#4A90E2"
+        android:elevation="4dp"
+        android:text="Logout"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+</RelativeLayout>

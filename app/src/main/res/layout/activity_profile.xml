@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="25dp"
+    android:background="#FDFDFD"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Student Profile"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:layout_marginBottom="30dp"/>
+
+    <TextView
+        android:id="@+id/prof_name"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/custom_input_bg"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:text="Name: [Student Name]"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/prof_id"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/custom_input_bg"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:text="ID: [Student ID]"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/prof_email"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/custom_input_bg"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:text="Email: [University Email]"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/prof_dept"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/custom_input_bg"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:text="Department: [Your Dept]"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:id="@+id/prof_batch"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@drawable/custom_input_bg"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:text="Batch: [Your Batch]"
+        android:layout_marginBottom="40dp"/>
+
+    <Button
+        android:id="@+id/btn_logout"
+        android:layout_width="200dp"
+        android:layout_height="55dp"
+        android:text="Log Out"
+        android:textAllCaps="false"
+        android:backgroundTint="#4A90E2"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

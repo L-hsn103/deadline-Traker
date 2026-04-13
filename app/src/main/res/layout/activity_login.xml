@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="30dp"
+    android:background="@color/white">
+
+    <ImageView
+        android:id="@+id/login_logo"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="30dp"
+        android:src="@drawable/mylogo"
+        android:contentDescription="App Logo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Log in"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="40dp"/>
+
+    <EditText
+        android:id="@+id/et_id"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Enter Your ID"
+        android:background="@drawable/edittext_round_bg"
+        android:paddingStart="25dp"
+        android:paddingEnd="20dp"
+        android:inputType="text"
+        android:layout_marginBottom="15dp"
+        android:importantForAutofill="no"/>
+
+    <EditText
+        android:id="@+id/et_password"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Enter Your Password"
+        android:inputType="textPassword"
+        android:background="@drawable/edittext_round_bg"
+        android:paddingStart="25dp"
+        android:paddingEnd="20dp"
+        android:layout_marginBottom="10dp"
+        android:importantForAutofill="no"/>
+
+    <TextView
+        android:id="@+id/tv_forgot_password"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Forget Password"
+        android:layout_gravity="end"
+        android:textColor="#4A90E2"
+        android:textSize="14sp"
+        android:layout_marginBottom="35dp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <Button
+        android:id="@+id/btn_login"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Login"
+        android:textAllCaps="false"
+        android:textSize="18sp"
+        android:backgroundTint="#4A90E2"
+        android:textColor="@color/white"
+        android:elevation="4dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Don't have an account?"
+        android:layout_marginTop="30dp"
+        android:textColor="#666666"/>
+
+    <Button
+        android:id="@+id/btn_signup_redirect"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Sign Up"
+        android:textAllCaps="false"
+        android:textSize="18sp"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#4A90E2"
+        android:textColor="@color/white"
+        android:elevation="4dp"/>
+
+</LinearLayout>
