@@ -18,7 +18,7 @@ import java.util.Map;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    private boolean isStudent = true;
+    private String selectedRole = "Student";
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
     private EditText etEmail, etPassword, etName, etId, etDept, etBatch;
@@ -47,12 +47,13 @@ public class RegisterActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         btnStudentToggle.setOnClickListener(v -> {
-            isStudent = true;
+            selectedRole = "Student";
             studentFields.setVisibility(View.VISIBLE);
         });
 
         btnAdminToggle.setOnClickListener(v -> {
-            isStudent = false;
+            // Setting this to "Teacher" ensures they use the Teacher Home logic
+            selectedRole = "Teacher";
             studentFields.setVisibility(View.GONE);
         });
 
@@ -64,22 +65,17 @@ public class RegisterActivity extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
         String name = etName.getText().toString().trim();
 
-        // VALIDATION: Prevents "Badly Formatted" error
         if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.setError("Enter a valid email");
-            return;
-        }
-        if (password.length() < 6) {
-            etPassword.setError("Password must be at least 6 characters");
+            etEmail.setError("Valid email required");
             return;
         }
 
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
+                    if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
                         saveUserToFirestore(mAuth.getCurrentUser().getUid(), name, email);
                     } else {
-                        Toast.makeText(this, "Error: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "Registration Failed: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
     }
@@ -89,9 +85,10 @@ public class RegisterActivity extends AppCompatActivity {
         user.put("uid", uid);
         user.put("name", name);
         user.put("email", email);
-        user.put("role", isStudent ? "Student" : "Admin");
+        user.put("role", selectedRole);
 
-        if (isStudent) {
+        // Add extra fields only for students
+        if (selectedRole.equals("Student")) {
             user.put("studentId", etId.getText().toString().trim());
             user.put("department", etDept.getText().toString().trim());
             user.put("batch", etBatch.getText().toString().trim());
@@ -99,8 +96,9 @@ public class RegisterActivity extends AppCompatActivity {
 
         db.collection("Users").document(uid).set(user)
                 .addOnSuccessListener(aVoid -> {
-                    startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
+                    startActivity(new Intent(this, LoginActivity.class));
                     finish();
-                });
+                })
+                .addOnFailureListener(e -> Toast.makeText(this, "Database Error", Toast.LENGTH_SHORT).show());
     }
 }

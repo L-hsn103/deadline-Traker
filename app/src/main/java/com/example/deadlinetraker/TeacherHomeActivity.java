@@ -54,21 +54,29 @@ public class TeacherHomeActivity extends AppCompatActivity {
 
         fetchTeacherClasses();
 
-        // Listeners
+        // --- Listeners ---
+
         if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
         if (btnCreateClass != null) {
-            btnCreateClass.setOnClickListener(v -> {
-                startActivity(new Intent(TeacherHomeActivity.this, CreateClassActivity.class));
-            });
+            btnCreateClass.setOnClickListener(v ->
+                    startActivity(new Intent(TeacherHomeActivity.this, CreateClassActivity.class)));
         }
 
+        // Fixed: Added listeners for your bottom navigation
         if (navTasks != null) {
-            navTasks.setOnClickListener(v -> startActivity(new Intent(this, TaskListActivity.class)));
+            navTasks.setOnClickListener(v ->
+                    startActivity(new Intent(TeacherHomeActivity.this, TaskListActivity.class)));
         }
 
         if (navSettings != null) {
-            navSettings.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
+            navSettings.setOnClickListener(v ->
+                    startActivity(new Intent(TeacherHomeActivity.this, ProfileActivity.class)));
+        }
+
+        // navHome just refreshes or does nothing since we are already home
+        if (navHome != null) {
+            navHome.setOnClickListener(v -> fetchTeacherClasses());
         }
     }
 
@@ -77,6 +85,7 @@ public class TeacherHomeActivity extends AppCompatActivity {
 
         String currentTeacherId = mAuth.getCurrentUser().getUid();
 
+        // Use a SnapshotListener so the UI updates automatically if a class is added
         db.collection("Classes")
                 .whereEqualTo("teacherUid", currentTeacherId)
                 .addSnapshotListener((value, error) -> {
@@ -84,7 +93,6 @@ public class TeacherHomeActivity extends AppCompatActivity {
                         Toast.makeText(this, "Error loading classes", Toast.LENGTH_SHORT).show();
                         return;
                     }
-
                     if (value != null) {
                         classList.clear();
                         for (QueryDocumentSnapshot doc : value) {

@@ -24,7 +24,6 @@ public class LoginActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
-        // These IDs now match activity_login.xml perfectly
         EditText emailField = findViewById(R.id.et_login_email);
         EditText passwordField = findViewById(R.id.et_login_password);
         Button loginBtn = findViewById(R.id.btn_login);
@@ -34,34 +33,22 @@ public class LoginActivity extends AppCompatActivity {
             String email = emailField.getText().toString().trim();
             String password = passwordField.getText().toString().trim();
 
-            // Validate format before sending to Firebase
             if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 emailField.setError("Valid email required");
-                return;
-            }
-
-            if (password.isEmpty()) {
-                passwordField.setError("Password required");
                 return;
             }
 
             mAuth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
                         if (task.isSuccessful() && mAuth.getCurrentUser() != null) {
-                            // Proceed to check the role in Firestore
                             checkUserRole(mAuth.getCurrentUser().getUid());
                         } else {
-                            // Show specific error from Firebase
-                            String error = (task.getException() != null) ?
-                                    task.getException().getMessage() : "Unknown authentication error";
-                            Toast.makeText(this, "Login Failed: " + error, Toast.LENGTH_LONG).show();
+                            Toast.makeText(this, "Login Failed", Toast.LENGTH_SHORT).show();
                         }
                     });
         });
 
-        signupRedirectBtn.setOnClickListener(v -> {
-            startActivity(new Intent(this, RegisterActivity.class));
-        });
+        signupRedirectBtn.setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
     }
 
     private void checkUserRole(String uid) {
@@ -71,10 +58,8 @@ public class LoginActivity extends AppCompatActivity {
                         String role = doc.getString("role");
                         Intent intent;
 
-                        // Redirect based on role
-                        if ("Admin".equals(role)) {
-                            intent = new Intent(this, AdminProfileActivity.class);
-                        } else if ("Teacher".equals(role)) {
+                        // UPDATED LOGIC: Both Admin and Teacher go to TeacherHomeActivity
+                        if ("Admin".equals(role) || "Teacher".equals(role)) {
                             intent = new Intent(this, TeacherHomeActivity.class);
                         } else {
                             intent = new Intent(this, StudentHomeActivity.class);
@@ -83,11 +68,9 @@ public class LoginActivity extends AppCompatActivity {
                         startActivity(intent);
                         finish();
                     } else {
-                        Toast.makeText(this, "User data not found in database", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "User record missing", Toast.LENGTH_SHORT).show();
                     }
                 })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Database Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                });
+                .addOnFailureListener(e -> Toast.makeText(this, "Database Error", Toast.LENGTH_SHORT).show());
     }
 }
