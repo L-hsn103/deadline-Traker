@@ -26,19 +26,19 @@
         android:layout_marginBottom="40dp"/>
 
     <EditText
-        android:id="@+id/et_id"
+        android:id="@+id/et_login_email"
         android:layout_width="match_parent"
         android:layout_height="55dp"
-        android:hint="Enter Your ID"
+        android:hint="Enter Your Email"
         android:background="@drawable/edittext_round_bg"
         android:paddingStart="25dp"
         android:paddingEnd="20dp"
-        android:inputType="text"
+        android:inputType="textEmailAddress"
         android:layout_marginBottom="15dp"
         android:importantForAutofill="no"/>
 
     <EditText
-        android:id="@+id/et_password"
+        android:id="@+id/et_login_password"
         android:layout_width="match_parent"
         android:layout_height="55dp"
         android:hint="Enter Your Password"

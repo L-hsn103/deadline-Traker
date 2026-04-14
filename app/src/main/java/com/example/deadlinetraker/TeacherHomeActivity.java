@@ -12,83 +12,95 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class TeacherHomeActivity extends AppCompatActivity {
+
+    private FirebaseFirestore db;
+    private FirebaseAuth mAuth;
+    private ClassAdapter adapter;
+    private List<ClassModel> classList;
+    private RecyclerView recyclerView;
+    private TextView emptyText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_teacher_home);
 
-        // --- UI Initialization ---
+        db = FirebaseFirestore.getInstance();
+        mAuth = FirebaseAuth.getInstance();
+
+        // UI Linkage
         ImageView btnBack = findViewById(R.id.btn_back);
         TextView btnCreateClass = findViewById(R.id.btn_create_class);
         ImageButton navTasks = findViewById(R.id.nav_tasks);
         ImageButton navHome = findViewById(R.id.nav_home);
         ImageButton navSettings = findViewById(R.id.nav_settings);
 
-        RecyclerView recyclerView = findViewById(R.id.rv_classes);
-        TextView emptyText = findViewById(R.id.tv_empty_state);
+        recyclerView = findViewById(R.id.rv_classes);
+        emptyText = findViewById(R.id.tv_empty_state);
 
-        // --- Data & RecyclerView Logic ---
-        // For testing purposes, initializing an empty list
-        List<ClassModel> classList = new ArrayList<>();
+        // Setup RecyclerView
+        classList = new ArrayList<>();
+        adapter = new ClassAdapter(classList);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(adapter);
 
-        // Logic to toggle between the list and the "Empty Class" message
-        if (classList.isEmpty()) {
-            emptyText.setVisibility(View.VISIBLE);
-            recyclerView.setVisibility(View.GONE);
-        } else {
-            emptyText.setVisibility(View.GONE);
-            recyclerView.setVisibility(View.VISIBLE);
+        fetchTeacherClasses();
 
-            // Set up the adapter and layout manager
-            ClassAdapter adapter = new ClassAdapter(classList);
-            recyclerView.setLayoutManager(new LinearLayoutManager(this));
-            recyclerView.setAdapter(adapter);
-        }
+        // Listeners
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        // --- Click Listeners ---
-
-        // Back Button: Closes the dashboard
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
-        }
-
-        // Create Class Button: Navigates to the creation form
         if (btnCreateClass != null) {
             btnCreateClass.setOnClickListener(v -> {
-                Intent intent = new Intent(TeacherHomeActivity.this, CreateClassActivity.class);
-                startActivity(intent);
+                startActivity(new Intent(TeacherHomeActivity.this, CreateClassActivity.class));
             });
         }
 
-        // Bottom Nav - Home: Refreshes the activity
-        if (navHome != null) {
-            navHome.setOnClickListener(v -> {
-                Intent intent = new Intent(this, TeacherHomeActivity.class);
-                intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                startActivity(intent);
-                finish();
-            });
-        }
-
-        // Bottom Nav - Tasks: Placeholder for Task List logic
         if (navTasks != null) {
-            navTasks.setOnClickListener(v -> {
-                Toast.makeText(this, "Opening Task List...", Toast.LENGTH_SHORT).show();
-                // Future: startActivity(new Intent(this, TaskListActivity.class));
-            });
+            navTasks.setOnClickListener(v -> startActivity(new Intent(this, TaskListActivity.class)));
         }
 
-        // Bottom Nav - Settings: Redirects to Admin Profile
         if (navSettings != null) {
-            navSettings.setOnClickListener(v -> {
-                Intent intent = new Intent(this, AdminProfileActivity.class);
-                startActivity(intent);
-            });
+            navSettings.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
         }
+    }
+
+    private void fetchTeacherClasses() {
+        if (mAuth.getCurrentUser() == null) return;
+
+        String currentTeacherId = mAuth.getCurrentUser().getUid();
+
+        db.collection("Classes")
+                .whereEqualTo("teacherUid", currentTeacherId)
+                .addSnapshotListener((value, error) -> {
+                    if (error != null) {
+                        Toast.makeText(this, "Error loading classes", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    if (value != null) {
+                        classList.clear();
+                        for (QueryDocumentSnapshot doc : value) {
+                            ClassModel model = doc.toObject(ClassModel.class);
+                            classList.add(model);
+                        }
+
+                        if (classList.isEmpty()) {
+                            emptyText.setVisibility(View.VISIBLE);
+                            recyclerView.setVisibility(View.GONE);
+                        } else {
+                            emptyText.setVisibility(View.GONE);
+                            recyclerView.setVisibility(View.VISIBLE);
+                            adapter.notifyDataSetChanged();
+                        }
+                    }
+                });
     }
 }

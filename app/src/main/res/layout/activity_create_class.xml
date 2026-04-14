@@ -31,7 +31,7 @@
             android:gravity="center"
             android:background="@drawable/edittext_round_shadow"
             android:layout_marginBottom="15dp"
-            android:inputType="text"/>
+            android:inputType="textCapCharacters"/>
 
         <EditText
             android:id="@+id/et_form_batch"
@@ -51,7 +51,7 @@
             android:gravity="center"
             android:background="@drawable/edittext_round_shadow"
             android:layout_marginBottom="15dp"
-            android:inputType="text"/>
+            android:inputType="textCapWords"/>
 
         <EditText
             android:id="@+id/et_form_course_code"
@@ -61,7 +61,7 @@
             android:gravity="center"
             android:background="@drawable/edittext_round_shadow"
             android:layout_marginBottom="30dp"
-            android:inputType="text"/>
+            android:inputType="textCapCharacters"/>
 
         <Button
             android:id="@+id/btn_final_create_class"
@@ -73,5 +73,6 @@
             android:textStyle="bold"
             android:textColor="@color/black"
             android:backgroundTint="#BDD7EE" />
+
     </LinearLayout>
 </RelativeLayout>

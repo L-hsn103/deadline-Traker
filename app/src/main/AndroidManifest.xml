@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.deadlinetraker">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -10,7 +14,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.DeadlineTraker">
+        android:theme="@style/Theme.DeadlineTraker"
+        tools:targetApi="31">
 
         <activity
             android:name=".MainActivity"
@@ -30,9 +35,8 @@
         <activity android:name=".TaskListActivity" />
         <activity android:name=".TaskDetailsActivity" android:exported="false" />
         <activity android:name=".TeacherHomeActivity" android:exported="false" />
-        <activity
-            android:name=".CreateClassActivity"
-            android:exported="false" />
+        <activity android:name=".CreateClassActivity" android:exported="false" />
         <activity android:name=".AdminProfileActivity" android:exported="false" />
 
-    </application> </manifest>
+    </application>
+</manifest>
